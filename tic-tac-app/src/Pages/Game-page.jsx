@@ -1,5 +1,6 @@
 import { useState } from "react";
 import GameModule from "../Components/Game-module";
+import Scoreboard from "../Components/Scoreboard";
 import { getCurrentUser, updateUserStats } from "../utils/authStorage";
 import "../game-page.css";
 
@@ -57,27 +58,11 @@ export default function GamePage({ user, onUserUpdate }) {
           </button>
         </section>
 
-        <aside className="game-panel game-stats" aria-label="Your stats">
-          <h2>Your Stats</h2>
-          <dl className="stats-list">
-            <div className="stat stat-win">
-              <dt>Wins</dt>
-              <dd>{user.wins}</dd>
-            </div>
-            <div className="stat stat-loss">
-              <dt>Losses</dt>
-              <dd>{user.losses}</dd>
-            </div>
-            <div className="stat stat-draw">
-              <dt>Draws</dt>
-              <dd>{user.draws}</dd>
-            </div>
-            <div className="stat">
-              <dt>Played</dt>
-              <dd>{played}</dd>
-            </div>
-          </dl>
-        </aside>
+        <Scoreboard
+          wins={user.wins}
+          losses={user.losses}
+          isGameActive={lastResult === null}
+        />
       </main>
     </div>
   );
