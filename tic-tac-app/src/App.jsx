@@ -1,20 +1,42 @@
-import {BrowserRouter, Routes, Route} from "react-router-dom";
-import LoginPage from "./Pages/Login";
-import Leaderboard from "./Components/Leaderboard";
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Header from "./Components/Header";
+import LoginPage from "./Pages/Login";
+import CreateAccountPage from "./Pages/Create-account";
+import GamePage from "./Pages/Game-page";
+import ShowLeaderboard from "./Components/Leaderboard";
+import { getCurrentUser, logoutUser } from "./utils/authStorage";
 
 function App() {
+  const [user, setUser] = useState(() => getCurrentUser());
+
+  const handleLogout = () => {
+    logoutUser();
+    setUser(null);
+  };
+
   return (
-    <>
-      <BrowserRouter>
-      <Header></Header>
-        <Routes>
-          <Route path="/" element={<LoginPage />}>Login</Route>
-          <Route path="/leaderboard" element={<Leaderboard />}>Leaderboard</Route>
-        </Routes>
-      </BrowserRouter>
-    </>
-  )
+    <BrowserRouter>
+      <Header user={user} onLogout={handleLogout} />
+      <Routes>
+        <Route
+          path="/"
+          element={<LoginPage onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />}
+        />
+        <Route
+          path="/login"
+          element={<LoginPage onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />}
+        />
+        <Route
+          path="/create-account"
+          element={<CreateAccountPage onRegisterSuccess={(newUser) => setUser(newUser)} />}
+        />
+        <Route path="/game" element={<GamePage user={user} />} />
+        <Route path="/leaderboard" element={<ShowLeaderboard />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;
