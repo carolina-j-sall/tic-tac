@@ -1,3 +1,4 @@
+import PokemonPicker from "./Components/PokemonPicker";
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Header from "./Components/Header";
@@ -34,6 +35,7 @@ function App() {
         <Route path="/game" element={<GamePage user={user} />} />
         <Route path="/leaderboard" element={<ShowLeaderboard />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/pokemon-test" element={<PokemonPicker />} />
       </Routes>
     </BrowserRouter>
   );

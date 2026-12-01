@@ -1,0 +1,110 @@
+.pokemon-picker {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 20px;
+  background-color: #121624;
+  border: 2px solid #00f0ff;
+  border-radius: 10px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.pokemon-picker h2 {
+  margin-top: 0;
+  color: #00f0ff;
+}
+
+.picker-group {
+  margin: 16px 0;
+}
+
+.picker-label {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.picker-name {
+  text-transform: capitalize;
+  font-weight: bold;
+  color: #ffcc00;
+}
+
+.roster-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.roster-btn {
+  width: 60px;
+  height: 60px;
+  padding: 4px;
+  background-color: #1c2237;
+  border: 2px solid #333c5c;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.roster-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+  border-color: #ffffff;
+}
+
+.roster-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.roster-btn.selected-p1 {
+  border-color: #ffcc00;
+  background-color: #2b291c;
+}
+
+.roster-btn.selected-p2 {
+  border-color: #00f0ff;
+  background-color: #162c38;
+}
+
+.roster-btn img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Built-in 3-square preview strip to verify sizing before the board is ready */
+.preview-strip {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #2a324d;
+}
+
+.preview-squares {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.preview-cell {
+  width: 90px;
+  height: 90px;
+  background-color: #1a1a2e;
+  border: 2px solid #00f0ff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-cell img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  pointer-events: none;
+}
