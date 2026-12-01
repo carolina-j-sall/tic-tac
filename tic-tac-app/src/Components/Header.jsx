@@ -1,15 +1,8 @@
 import React from 'react';
 import './Header.css';
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-function Header({ user, onLogout }) {
-  const navigate = useNavigate();
-
-  function handleLogoutClick() {
-    onLogout();
-    navigate("/");
-  }
-
+function Header({ user }) {
   return (
     <header className="game-header">
       <div className="logo">
@@ -21,13 +14,6 @@ function Header({ user, onLogout }) {
           {!user && <li><Link to="/">Login</Link></li>}
           {user && <li><Link to="/game">Game</Link></li>}
           <li><Link to="/leaderboard">Leaderboard</Link></li>
-          {user && (
-            <li>
-              <button type="button" onClick={handleLogoutClick}>
-                Log out
-              </button>
-            </li>
-          )}
         </ul>
       </nav>
     </header>
