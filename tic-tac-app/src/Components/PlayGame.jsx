@@ -34,8 +34,13 @@ function PlayGame ({size, player1, player2}) {
       setXisNext(!xIsNext); // !xisNext equals to boolean opposite value
   }
 
-  const renderMoves = () => { // Restart the game if won. Will alternate if X or O begins
-    return <button onClick={() => setBoard(Array(size * size).fill(null))}>Restart game</button>
+  function restartGame () { // logic to restart the game
+    console.log("restart clicked");
+    setBoard(Array(size * size).fill(null));
+  }
+
+  const renderMoves = () => { // Create a button that will restart the game
+    return <button onClick={restartGame}>Restart game</button>
   }
 
   return ( // Show the board + Who won or lost + A restart button from renderMoves arrow function
@@ -43,8 +48,8 @@ function PlayGame ({size, player1, player2}) {
       <div className="game-div">
         <h5>{getMessage()}</h5>
           <Board squares={board} size={size} player1={player1} player2={player2} onClick={handleClick}/>
-        {renderMoves()}
-        {winner || isDraw ? <PlayAgain /> : null}
+        {/* {renderMoves()} Commented out the restart button for now, might not need it */}
+        {winner || isDraw ? <PlayAgain onPlayAgain={restartGame} /> : null}
       </div>
     </>
   )

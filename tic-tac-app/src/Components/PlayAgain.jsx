@@ -1,11 +1,11 @@
 import "./PlayAgain.css";
 
-function PlayAgain () {
+function PlayAgain ({onPlayAgain}) {
   return (
     <div className="playAgainModal">
-      <h5 className="playAgainTitle">Feeling the urge to go again? See if you have what it takes to end up here!</h5>
-      <button className="btn btnSecondary">
-        <a href="#" className="btnLink">Play again</a>
+      <h6 className="playAgainTitle">Feeling the urge to go again? <br />See if you have what it takes to end up on the leaderboard!</h6>
+      <button className="btn btnSecondary" onClick={onPlayAgain}>
+        Play again
       </button>
     </div>
   )
