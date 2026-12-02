@@ -2,7 +2,7 @@ import {useState} from "react";
 import Board from "../Components/GenerateBoard";
 import calculateWinner from "../Components/CalculateWinner";
 
-function PlayGame ({size}) {
+function PlayGame ({size, player1, player2}) {
   const [board, setBoard] = useState(Array(size * size).fill(null)); // Usestate to set the board of 9 to null
   const [xIsNext, setXisNext] = useState(true); // Set X next useState
   const winner = calculateWinner(board, size); // Call the function CalculateWinner in helpers.js
@@ -24,8 +24,8 @@ function PlayGame ({size}) {
   return ( // Show the board + Who won or lost + A restart button from renderMoves arrow function
     <>
       <div className="game-div">
-        <h5>{winner ? "Winner: " + winner : "Next players turn: " + (xIsNext ? "X" : "O")}</h5>
-          <Board squares={board} size={size} onClick={handleClick}/>
+        <h5>{winner ? "Winner: " + (winner === "X" ? player1.name : player2.name) : "Next players turn: " + (xIsNext ? player1.name : player2.name)}</h5>
+          <Board squares={board} size={size} player1={player1} player2={player2} onClick={handleClick}/>
         {renderMoves()}
       </div>
     </>

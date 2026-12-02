@@ -20,6 +20,7 @@ function Header({ user, onLogout }) {
         <ul>
           {!user && <li><Link to="/">Login</Link></li>}
           {user && <li><Link to="/game">Game</Link></li>}
+          {user && <li><Link to="/setup">Setup Game</Link></li>}
           <li><Link to="/leaderboard">Leaderboard</Link></li>
           {user && (
             <li>
