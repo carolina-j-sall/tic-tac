@@ -1,11 +1,28 @@
 import {useState} from "react";
 import Board from "../Components/GenerateBoard";
 import calculateWinner from "../Components/CalculateWinner";
+import PlayAgain from "./PlayAgain";
 
 function PlayGame ({size, player1, player2}) {
   const [board, setBoard] = useState(Array(size * size).fill(null)); // Usestate to set the board of 9 to null
   const [xIsNext, setXisNext] = useState(true); // Set X next useState
   const winner = calculateWinner(board, size); // Call the function CalculateWinner in helpers.js
+
+  function isFilled (square) { // If every square is used on the board
+    return square !== null;
+  }
+
+  const isDraw = !winner && board.every(isFilled); // If it's a draw and every square on the board is used
+
+  function getMessage () {
+    if (winner) {
+      return "Winner: " + (winner === "X" ? player1.name : player2.name);
+    } else if (isDraw) {
+      return "It's a draw! Nobody wins this time";
+    } else {
+      return "Next player: " + (xIsNext ? player1.name : player2.name);
+    }
+  }
 
   const handleClick = i => { // Calculate the clicks on the squares
     const boardCopy = [...board]; // A copy of the board using the spread operator
@@ -24,9 +41,10 @@ function PlayGame ({size, player1, player2}) {
   return ( // Show the board + Who won or lost + A restart button from renderMoves arrow function
     <>
       <div className="game-div">
-        <h5>{winner ? "Winner: " + (winner === "X" ? player1.name : player2.name) : "Next players turn: " + (xIsNext ? player1.name : player2.name)}</h5>
+        <h5>{getMessage()}</h5>
           <Board squares={board} size={size} player1={player1} player2={player2} onClick={handleClick}/>
         {renderMoves()}
+        {winner || isDraw ? <PlayAgain /> : null}
       </div>
     </>
   )
