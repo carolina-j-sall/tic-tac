@@ -25,6 +25,34 @@
   --border-yellow: 1px solid var(--sec-yellow);
 }
 
+/* ------------- CSS from test tic tac toe repo - Remove once combined */
+
+.square {
+  background-color: lightblue;
+  border: 1px solid darkblue;
+  font-size: 30px;
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+  height: 100%;
+}
+.board {
+  border: 4px solid darkblue;
+  border-radius: 10px;
+  margin: 0 auto;
+  display: grid;
+}
+.game-div {
+  width: 800px;
+  margin: 20px;
+}
+
+/* ------------- CSS from test tic tac toe repo - Remove once combined */
+
+
+
+
+
 /* --- Base CSS --- */
 body {
   margin: 0 auto;

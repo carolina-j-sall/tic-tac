@@ -3,9 +3,10 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Header from "./Components/Header";
 import LoginPage from "./Pages/Login";
 import CreateAccountPage from "./Pages/Create-account";
-import GamePage from "./Pages/Game-page";
+// import GamePage from "./Pages/Game-page";
 import ShowLeaderboard from "./Components/Leaderboard";
 import { getCurrentUser, logoutUser } from "./utils/authStorage";
+import Game from "./Pages/GamePage";
 
 function App() {
   const [user, setUser] = useState(() => getCurrentUser());
@@ -14,7 +15,7 @@ function App() {
     logoutUser();
     setUser(null);
   };
-
+  
   return (
     <BrowserRouter>
       <Header user={user} onLogout={handleLogout} />
@@ -31,7 +32,7 @@ function App() {
           path="/create-account"
           element={<CreateAccountPage onRegisterSuccess={(newUser) => setUser(newUser)} />}
         />
-        <Route path="/game" element={<GamePage user={user} />} />
+        <Route path="/game" element={<Game user={user} />} />
         <Route path="/leaderboard" element={<ShowLeaderboard />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

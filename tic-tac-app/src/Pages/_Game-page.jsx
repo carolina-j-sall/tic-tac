@@ -1,0 +1,69 @@
+// import { useState } from "react";
+// import GameModule from "../Components/Game-module";
+// import Scoreboard from "../Components/Scoreboard";
+// import { getCurrentUser, updateUserStats } from "../utils/authStorage";
+// import "../game-page.css";
+
+// const RESULT_TEXT = {
+//   win: "You won! 🎉",
+//   loss: "You lost. Better luck next time!",
+//   draw: "It's a draw.",
+// };
+
+// /* Game page */
+// export default function GamePage({ user, onUserUpdate }) {
+//   const [gameKey, setGameKey] = useState(0);
+//   const [lastResult, setLastResult] = useState(null);
+
+//   // Save the result to the user's stats
+//   function handleGameEnd(result) {
+//     updateUserStats(user.username, result);
+//     const fresh = getCurrentUser();
+//     if (fresh) onUserUpdate(fresh);
+//     setLastResult(result);
+//   }
+
+//   // New key resets the board
+//   function handleNewGame() {
+//     setLastResult(null);
+//     setGameKey((k) => k + 1);
+//   }
+
+//   const played = user.wins + user.losses + user.draws;
+
+//   return (
+//     <div className="game-page">
+//       <main className="game-layout">
+//         <section className="game-panel game-board-panel" aria-label="Game">
+//           <p
+//             className={`game-status${lastResult ? ` game-status-${lastResult}` : ""}`}
+//             role="status"
+//             aria-live="polite"
+//           >
+//             {lastResult ? RESULT_TEXT[lastResult] : "Your turn - you are X"}
+//           </p>
+
+//           <GameModule
+//             key={gameKey}
+//             onGameEnd={handleGameEnd}
+//             disabled={lastResult !== null}
+//           />
+
+//           <button
+//             type="button"
+//             className="btn btnPrimary game-new-btn"
+//             onClick={handleNewGame}
+//           >
+//             {lastResult ? "Play Again" : "Restart"}
+//           </button>
+//         </section>
+
+//         <Scoreboard
+//           wins={user.wins}
+//           losses={user.losses}
+//           isGameActive={lastResult === null}
+//         />
+//       </main>
+//     </div>
+//   );
+// }

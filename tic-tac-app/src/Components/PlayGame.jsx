@@ -1,0 +1,35 @@
+import {useState} from "react";
+import Board from "../Components/GenerateBoard";
+import calculateWinner from "../Components/CalculateWinner";
+
+function PlayGame ({size}) {
+  const [board, setBoard] = useState(Array(size * size).fill(null)); // Usestate to set the board of 9 to null
+  const [xIsNext, setXisNext] = useState(true); // Set X next useState
+  const winner = calculateWinner(board, size); // Call the function CalculateWinner in helpers.js
+
+  const handleClick = i => { // Calculate the clicks on the squares
+    const boardCopy = [...board]; // A copy of the board using the spread operator
+    // If user click on occupied square or if the game is won, then return = stop
+    if (winner || boardCopy[i]) return;
+    // Put an X or O in the clicked square
+      boardCopy[i] = xIsNext ? "X" : "O";
+      setBoard(boardCopy);
+      setXisNext(!xIsNext); // !xisNext equals to boolean opposite value
+  }
+
+  const renderMoves = () => { // Restart the game if won. Will alternate if X or O begins
+    return <button onClick={() => setBoard(Array(size * size).fill(null))}>Restart game</button>
+  }
+
+  return ( // Show the board + Who won or lost + A restart button from renderMoves arrow function
+    <>
+      <div className="game-div">
+        <h5>{winner ? "Winner: " + winner : "Next players turn: " + (xIsNext ? "X" : "O")}</h5>
+          <Board squares={board} size={size} onClick={handleClick}/>
+        {renderMoves()}
+      </div>
+    </>
+  )
+}
+
+export default PlayGame;
