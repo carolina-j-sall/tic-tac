@@ -5,9 +5,9 @@ import { getCurrentUser } from "../utils/authStorage";
 
 function Leaderboard () {
     const placeholders = [
-    {username: "user1", score: 120},
-    {username: "user2", score: 32},
-    {username: "user3", score: 78},
+    {username: "pokeMoon", score: 4},
+    {username: "venusaur", score: 3},
+    {username: "AshK", score: 1},
   ]
 
   const user = getCurrentUser();
