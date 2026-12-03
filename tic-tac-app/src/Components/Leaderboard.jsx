@@ -1,13 +1,24 @@
+import "../base.css";
 import "./Leaderboard.css";
 import trophyIcon from "../assets/trophy.svg";
 import PlayAgain from "../Components/PlayAgain";
+import { getCurrentUser } from "../utils/authStorage";
 
 function Leaderboard () {
-    const players = [
+    const placeholders = [
     {username: "user1", score: 120},
     {username: "user2", score: 32},
     {username: "user3", score: 78},
   ]
+
+  const user = getCurrentUser();
+  const activePlayers = [];
+
+  if (user) {
+    activePlayers.push({ username: user.username, score: user.wins});
+  }
+
+  const players = activePlayers.concat(placeholders);
 
   function createRow (row) {
     return (
@@ -20,7 +31,7 @@ function Leaderboard () {
   }
   return (
     <div className="leaderboardContainer">
-      <h1 className="leaderboardTitle">Leaderboard Poké-tic-tac</h1>
+      <h1 className="leaderboardTitle">Leaderboard Poké-tac</h1>
       <p>Let's see who's the leader in our game! Might it be you?</p>
       <>{players.map(createRow)}</>
        <PlayAgain />

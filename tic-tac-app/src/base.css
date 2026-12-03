@@ -184,6 +184,9 @@ a:hover {
   h6 {
     font-size: 1.272em;
   }
+  .leaderboardContainer {
+    width: 500px;
+  }
 }
 
 /* Mobile screen size */

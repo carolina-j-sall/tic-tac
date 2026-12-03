@@ -2,6 +2,7 @@ import {useState} from "react";
 import Board from "../Components/GenerateBoard";
 import calculateWinner from "../Components/CalculateWinner";
 import PlayAgain from "./PlayAgain";
+import { getCurrentUser, updateUserStats } from "../utils/authStorage";
 
 function PlayGame ({size, player1, player2}) {
   const [board, setBoard] = useState(Array(size * size).fill(null)); // Usestate to set the board of 9 to null
@@ -32,6 +33,16 @@ function PlayGame ({size, player1, player2}) {
       boardCopy[i] = xIsNext ? "X" : "O";
       setBoard(boardCopy);
       setXisNext(!xIsNext); // !xisNext equals to boolean opposite value
+      const newWinner = calculateWinner(boardCopy, size);
+      const user = getCurrentUser();
+
+      if (user) {
+        if (newWinner) {
+          updateUserStats(user.username, "win");
+        } else if (boardCopy.every(isFilled)) {
+          updateUserStats(user.username, "draw");
+        }
+      }
   }
 
   function restartGame () { // logic to restart the game
