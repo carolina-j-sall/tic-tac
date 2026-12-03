@@ -11,12 +11,28 @@ function Game({user}) {
   
   return ( // Display the Game module
     <>
-      <h3>Pick your level</h3>
-      {player1 && player2 ? <p>{player1.name} vs {player2.name}</p> : <p>Pick your players first</p>}
-      <button onClick={() => setSize(3)}>Easy</button>
-      <button onClick={() => setSize(4)}>Medium</button>
-      <button onClick={() => setSize(5)}>Hard</button>
-      {player1 && player2 ? <PlayGame key={size} size={size} player1={player1} player2={player2} /> : null}
+      <div className="display-game">
+        <div className="play-game">
+          <h3>Pick your level</h3>
+          {player1 && player2 ? <p>{player1.name} vs {player2.name}</p> : <p>Pick your players first</p>}
+          <button onClick={() => setSize(3)}>Easy</button>
+          <button onClick={() => setSize(4)}>Medium</button>
+          <button onClick={() => setSize(5)}>Hard</button>
+          {player1 && player2 ? <PlayGame key={size} size={size} player1={player1} player2={player2} /> : null}
+        </div>
+        <aside className="player-info">
+          <div className="player-card">
+            <h5>Player 1</h5>
+            <p>Name: {player1.name}</p>
+            <img src={player1.image} alt={player1.name} />
+          </div>
+          <div className="player-card">
+            <h5>Player 2</h5>
+            <p>Name: {player2.name}</p>
+            <img src={player2.image} alt={player2.name} />
+          </div>
+        </aside>
+      </div>
     </>
   )
 }
