@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import PlayGame from "../Components/PlayGame";
+import "../game-page.css";
 
 function Game({user}) {
   const location = useLocation();
