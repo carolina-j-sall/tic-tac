@@ -1,4 +1,3 @@
-import "../base.css";
 import "./Leaderboard.css";
 import trophyIcon from "../assets/trophy.svg";
 import PlayAgain from "../Components/PlayAgain";
@@ -24,8 +23,8 @@ function Leaderboard () {
     return (
       <div className="rowContainer" key={row.username}>
         <img src={trophyIcon} alt="" className="rowContainer_img"/>
-        <h5 className="rowContainer_username">{row.username}</h5>
-        <h5 className="rowContainer_score">Score: {row.score}</h5>
+        <h6 className="rowContainer_username">{row.username}</h6>
+        <h6 className="rowContainer_score">Score: {row.score}</h6>
       </div>
     )
   }
