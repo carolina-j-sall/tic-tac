@@ -120,3 +120,8 @@ ul > li > button > img {
     height: 52px;
   }
 }
+
+p:has(~ ul > li > button > img) {
+  text-transform: capitalize;
+  margin: 0;
+}
