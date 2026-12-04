@@ -13,7 +13,7 @@ function Header({ user, onLogout }) {
   return (
     <header className="game-header">
       <div className="logo">
-        <h1>POKÉ-TIC-TAC-TOE</h1>
+        <h1>POKÉ-TAC</h1>
       </div>
 
       <nav className="nav-links">

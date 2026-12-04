@@ -30,7 +30,7 @@ function Leaderboard () {
   }
   return (
     <div className="leaderboardContainer">
-      <h1 className="leaderboardTitle">Leaderboard Poké-tac</h1>
+      <h1 className="leaderboardTitle">Leaderboard POKÉ-TAC</h1>
       <p>Let's see who's the leader in our game! Might it be you?</p>
       <>{players.map(createRow)}</>
        <PlayAgain />
