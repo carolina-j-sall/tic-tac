@@ -22,7 +22,7 @@ export default function LoginForm({ onLoginSuccess, onSwitchToRegister }) {
     if (onLoginSuccess) {
       onLoginSuccess(result.user);
     }
-    navigate("/game");
+    navigate("/setup");
   }
 
   function handleSwitch() {

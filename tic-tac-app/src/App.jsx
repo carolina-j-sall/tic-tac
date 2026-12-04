@@ -33,13 +33,13 @@ function App() {
           path="/create-account"
           element={<CreateAccountPage onRegisterSuccess={(newUser) => setUser(newUser)} />}
         />
-        <Route path="/game" element={<Game user={user} />} />
-        <Route path="/setup" element={<SetupGame user={user} />} />
-        <Route path="/leaderboard" element={<ShowLeaderboard />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
-  );
-}
+<Route path="/game" element={<Game user={user} />} />
+          <Route path="/setup" element={<SetupGame user={user} />} />
+          <Route path="/leaderboard" element={<ShowLeaderboard />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    );
+  }
 
-export default App;
+  export default App;
