@@ -1,3 +1,12 @@
+/**
+ * PokemonPicker Component
+ * Built by Dash
+ *
+ * Fetches character sprites and data from PokéAPI so Player 1 and Player 2
+ * can select custom Pokémon fighters for the Tic-Tac-Toe match.
+ * (Kept in the repository as an alternative implementation; the team merged
+ * PickPlayer.jsx into the active /setup route to avoid merge conflicts.)
+ */
 import { useEffect, useState } from "react";
 import "./PokemonPicker.css";
 
