@@ -1,34 +1,35 @@
 .scoreboard {
-  background-color: #161b22;
-  border: 2px solid #9d4edd;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.85);
+  border: var(--border-pink, 2px solid #9d4edd);
   border-radius: 12px;
-  padding: 1.5rem;
-  width: 220px;
-  color: #ffffff;
+  padding: 1rem;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 1rem;
+  color: var(--white, #ffffff);
   text-align: center;
-  box-shadow: 0 0 15px rgba(157, 78, 221, 0.3);
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.25);
 }
 
 .scoreboard h2 {
   margin-top: 0;
-  margin-bottom: 1rem;
-  font-size: 1.2rem;
-  color: #00f0ff;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-headline, inherit);
+  font-size: 0.85rem;
+  color: var(--sec-turqoise, #00f0ff);
   letter-spacing: 1px;
 }
 
 .scoreboard .score-box {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #30363d;
+  gap: 0.4rem;
 }
 
 .scoreboard .score-box p {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.9rem;
   display: flex;
   justify-content: space-between;
 }
@@ -44,26 +45,39 @@
 }
 
 .scoreboard .timer-box {
-  background-color: #0d1117;
-  padding: 0.6rem;
-  border-radius: 6px;
-  border: 1px solid #ffbe0b;
+  background-color: rgba(13, 17, 23, 0.9);
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: var(--border-purple, 1px solid #9d4edd);
+  margin-top: 0.75rem;
 }
 
 .scoreboard .timer-box p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 .scoreboard .timer-box p strong {
   color: #ffbe0b;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
 }
 
-@media (max-width: 768px) {
+/* Tablet & mobil (827px och ner till 375px) */
+@media screen and (max-width: 827px) {
   .scoreboard {
-    width: 100%;
+    max-width: 280px;
+    margin: 1rem auto 0 auto;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .scoreboard {
+    width: calc(100% - 1.5rem);
     max-width: 300px;
-    margin: 1rem auto;
+    padding: 0.85rem;
+  }
+
+  .scoreboard h2 {
+    font-size: 0.75rem;
   }
 }

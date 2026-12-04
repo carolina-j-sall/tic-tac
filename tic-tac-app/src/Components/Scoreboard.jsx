@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './Scoreboard.css';
 
 function Scoreboard({ wins = 0, losses = 0, isGameActive }) {
@@ -17,7 +17,7 @@ function Scoreboard({ wins = 0, losses = 0, isGameActive }) {
   return (
     <aside className="scoreboard">
       <h2>SCOREBOARD</h2>
-      
+
       <div className="score-box">
         <p className="wins">Wins: <span>{wins}</span></p>
         <p className="losses">Losses: <span>{losses}</span></p>
