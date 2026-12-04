@@ -1,4 +1,3 @@
-import React from 'react';
 import './Header.css';
 import { Link, useNavigate } from "react-router-dom";
 
@@ -19,7 +18,6 @@ function Header({ user, onLogout }) {
       <nav className="nav-links">
         <ul>
           {!user && <li><Link to="/">Login</Link></li>}
-          {user && <li><Link to="/game">Game</Link></li>}
           {user && <li><Link to="/setup">Setup Game</Link></li>}
           <li><Link to="/leaderboard">Leaderboard</Link></li>
           {user && (
