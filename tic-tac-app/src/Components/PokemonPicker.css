@@ -1,0 +1,122 @@
+.pokemon-picker {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: #131317;
+  border: 1.5px solid #b86bff;
+  border-radius: 12px;
+  text-align: center;
+  color: #f4f4f5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.pokemon-picker h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  color: #c084fc;
+  letter-spacing: 1px;
+}
+
+.picker-group {
+  margin: 18px 0;
+}
+
+.picker-label {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #e4e4e7;
+}
+
+/* Player 1 matches Pink X, Player 2 matches Cyan O */
+.picker-name-p1 {
+  text-transform: capitalize;
+  font-weight: bold;
+  color: #e879f9;
+}
+
+.picker-name-p2 {
+  text-transform: capitalize;
+  font-weight: bold;
+  color: #67e8f9;
+}
+
+.roster-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.roster-btn {
+  width: 60px;
+  height: 60px;
+  padding: 4px;
+  background-color: #26262a;
+  border: 1.5px solid #4b4b52;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.roster-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+  border-color: #a1a1aa;
+  background-color: #303036;
+}
+
+.roster-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.roster-btn.selected-p1 {
+  border: 2px solid #e879f9;
+  background-color: #2d1f33;
+}
+
+.roster-btn.selected-p2 {
+  border: 2px solid #67e8f9;
+  background-color: #1c2e33;
+}
+
+.roster-btn img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Built-in 3-square preview matching the board cells */
+.preview-strip {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #2e2e34;
+}
+
+.preview-squares {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.preview-cell {
+  width: 90px;
+  height: 90px;
+  background-color: #26262a;
+  border: 1.5px solid #4b4b52;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-cell img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  pointer-events: none;
+}
