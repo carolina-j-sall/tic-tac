@@ -33,7 +33,7 @@ export default function CreateAccountForm({ onRegisterSuccess, onSwitchToLogin }
     if (onRegisterSuccess) {
       onRegisterSuccess(result.user);
     }
-    navigate("/game");
+    navigate("/setup");
   }
 
   function handleSwitch() {
