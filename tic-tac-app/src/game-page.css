@@ -251,3 +251,9 @@ h3 ~ button:focus-visible {
     order: 2;
   }
 }
+
+.player-info p,
+h3 ~ p,
+.game-div h5 {
+  text-transform: capitalize;
+}
