@@ -1,0 +1,253 @@
+/* Game page */
+
+/* Added wraps, display-game + play-game around the game to add multiple fields like player-info.  With a little help from Claud AI to solve it */
+.display-game {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0,1fr);
+  gap: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.play-game {
+  order: 2;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 2em clamp(1rem, 4vw, 5em);
+}
+
+/* Background */
+body:has(h3 ~ button) {
+  min-height: 100vh;
+  background: var(--black) url("/game-bg-2.png") center / cover no-repeat fixed;
+}
+
+/* Title and player names */
+h3:has(~ button) {
+  margin: 0.75rem 1rem 0;
+  text-align: center;
+}
+
+h3 ~ p {
+  margin: 0.5rem 1rem 0.75rem;
+  text-align: center;
+  font-family: var(--font-headline);
+  font-size: 0.7em;
+}
+
+/* Level buttons */
+h3 ~ button {
+  box-sizing: border-box;
+  width: 5.5rem;
+  margin: 0 0.35rem;
+  padding: 0.5rem 0;
+  font-family: var(--font-headline);
+  font-size: 10px;
+  color: var(--white);
+  background-color: rgba(0, 0, 0, 0.85);
+  border: var(--border-purple);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+}
+
+/* Center the buttons */
+h3 ~ button:first-of-type {
+  margin-left: calc(50% - 8.95rem);
+}
+
+h3 ~ button:hover {
+  background-color: var(--secondary-purple);
+  color: var(--black);
+}
+
+h3 ~ button:focus-visible {
+  outline: 2px solid var(--sec-turqoise);
+  outline-offset: 2px;
+}
+
+/* Game panel */
+.game-div {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: calc(100% - 2rem);
+  max-width: 560px;
+  margin: 1rem auto;
+  padding: 1.25rem;
+  background-color: rgba(0, 0, 0, 0.85);
+  border: var(--border-pink);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(255, 0, 128, 0.25);
+}
+
+/* Message */
+.game-div h5 {
+  margin: 0;
+  font-size: 0.8em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  box-sizing: border-box;
+  border: none;
+  width: min(100%, 420px) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+}
+
+.board > div {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Squares */
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  background-color: var(--black);
+  color: var(--white);
+  border: var(--border-purple);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.square:hover {
+  border: var(--border-blue);
+  box-shadow: 0 0 10px rgba(130, 130, 255, 0.5);
+}
+
+.square:focus-visible {
+  outline: 2px solid var(--sec-turqoise);
+  outline-offset: 2px;
+}
+
+.square:has(img) {
+  cursor: default;
+}
+
+.square:has(img):hover {
+  border: var(--border-purple);
+  box-shadow: none;
+}
+
+/* Pokémon pictures */
+.square img {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+  animation: pop 0.15s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square img { animation: none; }
+}
+
+/* Play again box */
+.game-div .playAgainModal {
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.75em 1em;
+  border-radius: 12px;
+}
+
+.game-div .playAgainTitle {
+  margin: 0;
+  font-size: clamp(10px, 3vw, 13px);
+}
+
+/* Added player-info + card to display the players 1 and 2.  With a little help from Claud AI to solve it */
+.player-info {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 280px;
+  margin: 0;
+}
+.player-info, h5 {
+  margin: 0;
+}
+.player-card {
+  padding: 1em;
+  text-align: center;
+}
+
+/* Laptops and desktops */
+@media screen and (min-width: 700px) {
+  .board {
+    width: min(100%, 420px, max(200px, calc(100vh - 490px))) !important;
+  }
+}
+
+/* Tablet screen size. With a little help from Claud AI to solve it */
+@media screen and (max-width: 827px) {
+  .display-game {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .play-game {
+    order: 1;
+  }
+  .player-info {
+    order: 2;
+    margin: 1em auto;
+  }
+}
+
+/* Phones */
+@media screen and (max-width: 480px) {
+  h3:has(~ button) {
+    font-size: 1.2em;
+  }
+  h3 ~ button {
+    width: 4.6rem;
+    margin: 0 0.2rem;
+    padding: 0.4rem 0;
+    font-size: 9px;
+  }
+  h3 ~ button:first-of-type {
+    margin-left: calc(50% - 7.3rem);
+  }
+  .game-div {
+    width: calc(100% - 1.5rem);
+    padding: 1rem;
+  }
+  .game-div h5 {
+    font-size: 1em;
+  }
+  .board {
+    gap: 6px;
+  }
+  .play-game {
+  order: 1;
+  }
+  .player-info {
+    order: 2;
+  }
+}

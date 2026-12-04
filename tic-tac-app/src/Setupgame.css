@@ -1,0 +1,122 @@
+/* Setup page */
+
+/* Background */
+body:has(li > button > img) {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--black) url("/game-bg-2.png") center / cover no-repeat fixed;
+}
+
+/* Setup panel */
+div:has(> ul > li > button > img) {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: calc(100% - 2rem);
+  max-width: 640px;
+  margin: 1rem auto;
+  padding: 1.25rem;
+  background-color: rgba(0, 0, 0, 0.85);
+  border: var(--border-pink);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(255, 0, 128, 0.25);
+}
+
+/* Players */
+p:has(~ ul > li > button > img) {
+  margin: 0;
+  padding: 0.6rem 0.5rem;
+  font-size: 14px;
+  text-align: center;
+  border: var(--border-purple);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* Start Game button */
+button:has(~ ul > li > button > img) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 0.6rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--black);
+  background: linear-gradient(122.38deg, #8282FF 0.97%, #AC82FF 50.49%, #F882FF 100%);
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+}
+
+button:has(~ ul > li > button > img):hover {
+  background: linear-gradient(122.38deg, #F882FF 0.97%, #AC82FF 50.49%, #8282FF 100%);
+}
+
+button:has(~ ul > li > button > img):focus-visible {
+  outline: 2px solid var(--sec-turqoise);
+  outline-offset: 2px;
+}
+
+/* Pokémon list */
+ul:has(> li > button > img) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pokémon cards */
+ul > li > button:has(> img) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 0.4rem 0.25rem;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--white);
+  text-transform: capitalize;
+  background-color: var(--black);
+  border: var(--border-purple);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+ul > li > button:has(> img):hover {
+  border: var(--border-blue);
+  box-shadow: 0 0 10px rgba(130, 130, 255, 0.5);
+}
+
+ul > li > button:has(> img):focus-visible {
+  outline: 2px solid var(--sec-turqoise);
+  outline-offset: 2px;
+}
+
+ul > li > button > img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* Phones */
+@media screen and (max-width: 480px) {
+  div:has(> ul > li > button > img) {
+    width: calc(100% - 1.5rem);
+    padding: 1rem;
+  }
+  p:has(~ ul > li > button > img) {
+    font-size: 12px;
+  }
+  ul:has(> li > button > img) {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+  ul > li > button > img {
+    width: 52px;
+    height: 52px;
+  }
+}
