@@ -25,6 +25,38 @@
   --border-yellow: 1px solid var(--sec-yellow);
 }
 
+/* ------------- CSS from test tic tac toe repo - Remove once combined */
+
+.square {
+  background-color: lightblue;
+  border: 1px solid darkblue;
+  font-size: 30px;
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+  height: 100%;
+}
+.square img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.board {
+  border: 4px solid darkblue;
+  border-radius: 10px;
+  margin: 0 auto;
+  display: grid;
+}
+.game-div {
+  width: 800px;
+  margin: 20px;
+}
+
+/* ------------- CSS from test tic tac toe repo - Remove once combined */
+
+
+
+
+
 /* --- Base CSS --- */
 body {
   margin: 0 auto;
@@ -129,8 +161,8 @@ a:hover {
 
 /* --- Media width sizes --- */
 
-/* The largest max-width media query first */
-@media screen and (max-width: 1000px) {
+/* Tablet screen size */
+@media screen and (max-width: 1023px) and (min-width: 768px) {
   body {
     border: 4px solid red;
   }
@@ -152,14 +184,34 @@ a:hover {
   h6 {
     font-size: 1.272em;
   }
+  .leaderboardContainer {
+    width: 500px;
+  }
 }
 
-/* The smaller media query next in line */
-@media screen and (max-width: 800px) {
+/* Mobile screen size */
+@media screen and (max-width: 767px) {
   body {
+    font-size: 16px;
     border: 4px solid orange;
+    overflow-x: hidden;
   }
-	h1 {
-		font-size: 22px;
+  h1 {
+		font-size: 1.72em;
 	}
+  h2 {
+    font-size: 1.632em;
+  }
+  h3 {
+    font-size: 1.542em;
+  }
+  h4 {
+    font-size: 1.452em;
+  }
+  h5 {
+    font-size: 1.362em;
+  }
+  h6 {
+    font-size: 1.272em;
+  }
 }

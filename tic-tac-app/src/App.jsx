@@ -1,38 +1,45 @@
 import { useState } from "react";
-import LoginPage from "../Pages/Login";
-import CreateAccountPage from "../Pages/Create-account";
-import GamePage from "../Pages/Game-page";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Header from "./Components/Header";
+import LoginPage from "./Pages/Login";
+import CreateAccountPage from "./Pages/Create-account";
+// import GamePage from "./Pages/Game-page";
+import ShowLeaderboard from "./Components/Leaderboard";
 import { getCurrentUser, logoutUser } from "./utils/authStorage";
+import Game from "./Pages/GamePage";
+import SetupGame from "./Pages/SetupGame";
 
-export default function App() {
-  const [currentUser, setCurrentUser] = useState(() => getCurrentUser());
-  const [authView, setAuthView] = useState("login");
+function App() {
+  const [user, setUser] = useState(() => getCurrentUser());
 
-  function handleLogout() {
+  const handleLogout = () => {
     logoutUser();
-    setCurrentUser(null);
-    setAuthView("login");
-  }
-
-  if (currentUser) {
-    return (
-      <GamePage
-        user={currentUser}
-        onUserUpdate={setCurrentUser}
-        onLogout={handleLogout}
-      />
-    );
-  }
-
-  return authView === "login" ? (
-    <LoginPage
-      onLoginSuccess={(user) => setCurrentUser(user)}
-      onSwitchToRegister={() => setAuthView("register")}
-    />
-  ) : (
-    <CreateAccountPage
-      onRegisterSuccess={(user) => setCurrentUser(user)}
-      onSwitchToLogin={() => setAuthView("login")}
-    />
+    setUser(null);
+  };
+  
+  return (
+    <BrowserRouter>
+      <Header user={user} onLogout={handleLogout} />
+      <Routes>
+        <Route
+          path="/"
+          element={<LoginPage onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />}
+        />
+        <Route
+          path="/login"
+          element={<LoginPage onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />}
+        />
+        <Route
+          path="/create-account"
+          element={<CreateAccountPage onRegisterSuccess={(newUser) => setUser(newUser)} />}
+        />
+        <Route path="/game" element={<Game user={user} />} />
+        <Route path="/setup" element={<SetupGame user={user} />} />
+        <Route path="/leaderboard" element={<ShowLeaderboard />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
+
+export default App;

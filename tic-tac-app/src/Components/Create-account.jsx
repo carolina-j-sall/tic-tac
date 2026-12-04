@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { registerUser } from "../src/utils/authStorage";
-import "../src/auth.css";
+import { useNavigate } from "react-router-dom";
+import { registerUser } from "../utils/authStorage";
+import "../auth.css";
 
 export default function CreateAccountForm({ onRegisterSuccess, onSwitchToLogin }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -28,7 +30,18 @@ export default function CreateAccountForm({ onRegisterSuccess, onSwitchToLogin }
       return;
     }
 
-    onRegisterSuccess(result.user);
+    if (onRegisterSuccess) {
+      onRegisterSuccess(result.user);
+    }
+    navigate("/game");
+  }
+
+  function handleSwitch() {
+    if (onSwitchToLogin) {
+      onSwitchToLogin();
+    } else {
+      navigate("/login");
+    }
   }
 
   return (
@@ -79,7 +92,7 @@ export default function CreateAccountForm({ onRegisterSuccess, onSwitchToLogin }
 
       <p className="auth-switch">
         Already have an account?{" "}
-        <button type="button" className="link-btn" onClick={onSwitchToLogin}>
+        <button type="button" className="link-btn" onClick={handleSwitch}>
           Log In
         </button>
       </p>
