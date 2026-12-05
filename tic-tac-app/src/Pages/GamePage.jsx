@@ -9,17 +9,35 @@ function Game() {
   const player1 = location.state ? location.state.player1 : null;
   const player2 = location.state ? location.state.player2 : null;
   const [size, setSize] = useState(3);
+  const [wins, setWins] = useState(0);
+  const [losses, setLosses] = useState(0);
+
+  function handleMatchEnd(result) {
+    if (result === "win") {
+      setWins((prev) => prev + 1);
+    } else if (result === "loss") {
+      setLosses((prev) => prev + 1);
+    }
+  }
 
   return (
     <>
       <div className="display-game">
         <div className="play-game">
           <h3>Pick your level</h3>
-          {player1 && player2 ? <p>{player1.name} vs {player2.name}</p> : <p>Pick your players first</p>}
+          {player1 && player2 ? <p>{player1.name} vs {player2.name}</p> : <p>Pick your players</p>}
           <button onClick={() => setSize(3)}>Easy</button>
           <button onClick={() => setSize(4)}>Medium</button>
           <button onClick={() => setSize(5)}>Hard</button>
-          {player1 && player2 ? <PlayGame key={size} size={size} player1={player1} player2={player2} /> : null}
+          {player1 && player2 ? (
+            <PlayGame
+              key={size}
+              size={size}
+              player1={player1}
+              player2={player2}
+              onMatchEnd={handleMatchEnd}
+            />
+          ) : null}
         </div>
 
         <aside className="player-info">
@@ -34,7 +52,7 @@ function Game() {
             {player2 && <img src={player2.image} alt={player2.name} />}
           </div>
 
-          <Scoreboard isGameActive={Boolean(player1 && player2)} />
+          <Scoreboard wins={wins} losses={losses} />
         </aside>
       </div>
     </>
