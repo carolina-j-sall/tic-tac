@@ -11,12 +11,15 @@ function Game() {
   const [size, setSize] = useState(3);
   const [wins, setWins] = useState(0);
   const [losses, setLosses] = useState(0);
+  const [draws, setDraws] = useState(0);
 
   function handleMatchEnd(result) {
     if (result === "win") {
       setWins((prev) => prev + 1);
     } else if (result === "loss") {
       setLosses((prev) => prev + 1);
+    } else if (result === "draw") {
+      setDraws((prev) => prev + 1);
     }
   }
 
@@ -52,7 +55,7 @@ function Game() {
             {player2 && <img src={player2.image} alt={player2.name} />}
           </div>
 
-          <Scoreboard wins={wins} losses={losses} />
+          <Scoreboard wins={wins} losses={losses} draws={draws} />
         </aside>
       </div>
     </>

@@ -47,6 +47,8 @@ function PlayGame({ size, player1, player2, onMatchEnd }) {
 
     if (newWinner && onMatchEnd) {
       onMatchEnd(result);
+    } else if (boardCopy.every(isFilled) && onMatchEnd) {
+      onMatchEnd("draw");
     }
   };
 
